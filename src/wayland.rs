@@ -1,10 +1,11 @@
 //! Wayland protocol handlers and output enumeration.
 
 use smithay_client_toolkit::compositor::CompositorHandler;
+use smithay_client_toolkit::delegate_registry;
 use smithay_client_toolkit::output::{OutputHandler, OutputState};
 use smithay_client_toolkit::reexports::client::globals::registry_queue_init;
 use smithay_client_toolkit::reexports::client::protocol::{wl_output, wl_surface};
-use smithay_client_toolkit::reexports::client::{Connection, Dispatch, Proxy, QueueHandle};
+use smithay_client_toolkit::reexports::client::{Connection, Proxy, QueueHandle};
 use smithay_client_toolkit::reexports::protocols::ext::background_effect::v1::client::{
     ext_background_effect_manager_v1::{self, ExtBackgroundEffectManagerV1},
     ext_background_effect_surface_v1::{self, ExtBackgroundEffectSurfaceV1},
@@ -15,9 +16,6 @@ use smithay_client_toolkit::shell::wlr_layer::{
     LayerShellHandler, LayerSurface, LayerSurfaceConfigure,
 };
 use smithay_client_toolkit::shm::{Shm, ShmHandler};
-use smithay_client_toolkit::{
-    delegate_compositor, delegate_layer, delegate_output, delegate_registry, delegate_shm,
-};
 
 use crate::overlay::Overlay;
 
@@ -159,26 +157,34 @@ impl OutputHandler for Overlay {
     }
 }
 
-impl Dispatch<ExtBackgroundEffectManagerV1, ()> for Overlay {
+/// User data for the background-effect proxies. We don't need any of their events.
+#[derive(Debug)]
+pub struct EffectData;
+
+impl smithay_client_toolkit::dispatch2::Dispatch2<ExtBackgroundEffectManagerV1, Overlay>
+    for EffectData
+{
     fn event(
-        _: &mut Self,
+        &self,
+        _: &mut Overlay,
         _: &ExtBackgroundEffectManagerV1,
         _: ext_background_effect_manager_v1::Event,
-        _: &(),
         _: &Connection,
-        _: &QueueHandle<Self>,
+        _: &QueueHandle<Overlay>,
     ) {
     }
 }
 
-impl Dispatch<ExtBackgroundEffectSurfaceV1, ()> for Overlay {
+impl smithay_client_toolkit::dispatch2::Dispatch2<ExtBackgroundEffectSurfaceV1, Overlay>
+    for EffectData
+{
     fn event(
-        _: &mut Self,
+        &self,
+        _: &mut Overlay,
         _: &ExtBackgroundEffectSurfaceV1,
         _: ext_background_effect_surface_v1::Event,
-        _: &(),
         _: &Connection,
-        _: &QueueHandle<Self>,
+        _: &QueueHandle<Overlay>,
     ) {
     }
 }
@@ -196,11 +202,8 @@ impl ProvidesRegistryState for Overlay {
     smithay_client_toolkit::registry_handlers![OutputState];
 }
 
-delegate_compositor!(Overlay);
-delegate_output!(Overlay);
-delegate_shm!(Overlay);
-delegate_layer!(Overlay);
 delegate_registry!(Overlay);
+smithay_client_toolkit::delegate_dispatch2!(Overlay);
 
 /// Output enumerated at startup.
 pub struct OutputEntry {
@@ -250,8 +253,8 @@ impl OutputHandler for OutputProbe {
     fn output_destroyed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {}
 }
 
-delegate_output!(OutputProbe);
 delegate_registry!(OutputProbe);
+smithay_client_toolkit::delegate_dispatch2!(OutputProbe);
 
 /// List output names (for --output all).
 pub fn output_names(conn: &Connection) -> anyhow::Result<Vec<String>> {

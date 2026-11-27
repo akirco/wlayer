@@ -3,7 +3,7 @@ name = "wlayer"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "A Wayland subtitle overlay with typewriter mode, background effects, and blur"
+description = "A Wayland (subtitle/lyrics/panel) overlay with typewriter mode, background effects, and blur"
 license = "MIT"
 
 [dependencies]
@@ -11,8 +11,8 @@ anyhow = "1"
 bytemuck = "1"
 cosmic-text = "0.19.0"
 serde = { version = "1.0.229", features = ["derive"] }
-smithay-client-toolkit = "0.19.2"
-toml = "1.2.1"
+smithay-client-toolkit = "0.21.1"
+toml = "1.2.3"
 
 [lints.rust]
 unsafe_code = "forbid"

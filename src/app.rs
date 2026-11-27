@@ -161,11 +161,20 @@ pub fn run() -> anyhow::Result<()> {
         .wl_surface()
         .set_input_region(Some(region.wl_region()));
 
-    // Background blur (optional protocol): skip if disabled or unavailable
+    // Background blur (optional protocol): skip if disabled or unavailable.
+    // The effect proxies use `EffectData` as user data; all events are ignored.
     let effect = if cfg.blur {
-        match globals.bind::<ExtBackgroundEffectManagerV1, Overlay, ()>(&qh, 1..=1, ()) {
+        match globals.bind::<ExtBackgroundEffectManagerV1, Overlay, crate::wayland::EffectData>(
+            &qh,
+            1..=1,
+            crate::wayland::EffectData,
+        ) {
             Ok(manager) => {
-                let effect = manager.get_background_effect(layer.wl_surface(), &qh, ());
+                let effect = manager.get_background_effect(
+                    layer.wl_surface(),
+                    &qh,
+                    crate::wayland::EffectData,
+                );
                 manager.destroy();
                 Some(effect)
             }
