@@ -74,6 +74,25 @@ src/
   ipc.rs       Unix-socket server, client commands, broadcast
 ```
 
+## Previews
+
+`preview.sh` renders style presets and motion demos against a live Hyprland
+session (needs `grim`, `hyprctl`, `python3`; `magick` is optional). Build with
+`cargo build --release` first.
+
+```sh
+./preview.sh                 # all 10 style presets + contact sheet
+./preview.sh glass paper     # only matching presets
+./preview.sh typewriter      # wlayer-paced character reveal
+./preview.sh typewriter push # sender-paced character reveal
+./preview.sh stream          # streaming line-by-line append via `send -`
+./preview.sh stream push     # same, over one persistent socket
+```
+
+The `stream` demos show typewriter mode used as a scrolling log: each line is
+appended with `:nl`, the bar grows until `max_height`, then follows the newest
+content with a scrollbar. Outputs land in `preview/`.
+
 ## Development
 
 ```sh
