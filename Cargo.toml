@@ -1,0 +1,38 @@
+[package]
+name = "wlayer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A Wayland subtitle overlay with typewriter mode, background effects, and blur"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+bytemuck = "1"
+cosmic-text = "0.19.0"
+serde = { version = "1.0.229", features = ["derive"] }
+smithay-client-toolkit = "0.19.2"
+toml = "1.2.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "warn"
+expect_used = "warn"
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+map_unwrap_or = "warn"
+manual_let_else = "warn"
+cast_lossless = "warn"
+large_stack_arrays = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

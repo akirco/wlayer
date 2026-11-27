@@ -1,0 +1,68 @@
+# wlayer config example
+# Default location: $XDG_CONFIG_HOME/wlayer/config.toml (usually ~/.config/wlayer/config.toml)
+# You can also override it with: WLAYER_CONFIG=/path/to/config.toml wlayer
+# Every key is optional; the defaults are shown below.
+
+# Font family (a fontconfig name, e.g. "Noto Sans CJK SC"). Empty = default sans-serif.
+font_family = "Noto Sans CJK SC"
+# Font size (logical pixels)
+font_size = 34.0
+# Text color, #RRGGBB
+font_color = "#FFFFFF"
+
+# Bar background color, #RRGGBB
+bar_color = "#000000"
+# Background opacity 0.0..=1.0 (lower = more transparent, blur is more visible)
+opacity = 0.7
+
+# Background blur (requires ext_background_effect_v1; Hyprland 0.57+ supports it)
+blur = true
+
+# Background effect (CPU-rendered, no GPU needed):
+#   "none"  = solid color (default)
+#   "paper" = paper: fine grain + fibers + a slight warm tint
+#   "glass" = glass: top highlight + soft sheen band + bright rim + dark bottom edge
+# paper works best with a light bar_color (e.g. "#F2EBDD"); glass with a dark translucent bar + blur = true.
+# Real background refraction needs compositor support; the glass effect here is only a visual approximation.
+effect = "none"
+# Effect strength: 1.0 = default, 0.5 = subtler, 2.0 = stronger (range 0..=3)
+effect_strength = 1.0
+
+# Bar width:
+#   "auto"  = fit the text (default; 0 also means auto)
+#   "50%"   = 50% of the screen width
+#   800     = 800 logical pixels
+# Fixed widths are centered horizontally, capped by margin_x.
+width = "auto"
+# Bar height:
+#   "auto"  = fit the number of text lines (default; 0 also means auto)
+#   "20%"   = 20% of the screen height
+#   96      = 96 logical pixels
+height = "auto"
+# Maximum height when height = "auto". Beyond it the bar stops growing and content scrolls.
+# "auto" or 0 means only the available screen height (screen height minus the top/bottom margins).
+max_height = "80%"
+# Draw a scrollbar on the right when content exceeds the height
+scrollbar = true
+
+# How long each subtitle is shown (default 3000 = 3 seconds). In hold mode, the bar stays after the queue drains.
+duration = 3000
+# Fade duration in ms; 0 = disabled (default 150)
+fade_ms = 150
+
+# Typewriter mode: text is appended and revealed character by character instead of being replaced.
+# You can also enable it at runtime with ":type 40" (40 ms/char) and turn it off with ":type off".
+typewriter = false
+# Delay per character (ms; 0 = show all immediately, default 40)
+type_speed = 40
+
+# Position: bottom or top
+position = "bottom"
+# Distance from the corresponding screen edge (bottom edge for bottom, top edge for top)
+margin = 40
+# Distance from the left/right screen edges (limits the maximum width when width = "auto")
+margin_x = 0
+
+# true = keep showing after a subtitle arrives; false = hide after duration ms and wait for the next message.
+# The --hold command-line flag is equivalent to true.
+hold = false
